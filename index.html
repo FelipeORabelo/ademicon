@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consórcio Ademicon — Realize seu Sonho | Fale com um Consultor</title>
+    <meta name="description" content="Planeje seu futuro com a Ademicon. Imóveis, automóveis e serviços com as melhores condições de consórcio do Brasil. Atendimento especializado via WhatsApp.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Consórcio Ademicon — Realize seu Sonho">
+    <meta property="og:description" content="A maior administradora independente de consórcios do Brasil.">
+    <meta property="og:type" content="website">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏠</text></svg>">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #B2342A;
+            --secondary: #8B1A12;
+            --accent: #D94A3F;
+            --accent-alt: #FF6B5E;
+            --bg-main: #FFFFFF;
+            --bg-sec: #F8F8F8;
+            --text-main: #1A1A1A;
+            --text-sec: #666666;
+            --glass: rgba(255, 255, 255, 0.9);
+            --border-glass: rgba(178, 52, 42, 0.15);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Loading Overlay */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1s ease-out, visibility 1s;
+        }
+
+        #loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* Typography Utilities */
+        h1, h2, h3 { font-weight: 800; line-height: 1.1; }
+        p { font-weight: 300; color: var(--text-sec); }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-glass);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+
+        header.scrolled {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            padding: 10px 5%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .btn-header {
+            background: var(--primary);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15.4px;
+            line-height: 23.04px;
+            transition: var(--transition);
+        }
+
+        .btn-header:hover {
+            background: var(--accent);
+            transform: scale(1.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+            background: radial-gradient(circle at center, rgba(178, 52, 42, 0.05) 0%, transparent 70%);
+            overflow: hidden;
+        }
+
+        .hero-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--primary);
+            opacity: 0.08;
+            border-radius: 50%;
+            animation: float infinite ease-in-out;
+        }
+
+        .particle.diamond {
+            border-radius: 0;
+            transform: rotate(45deg);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .hero-tag {
+            color: var(--primary);
+            font-weight: 300;
+            font-size: 0.75rem;
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+            display: block;
+            opacity: 0;
+            animation: typingFade 1s forwards 0.5s;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin-bottom: 24px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUpFade 1s forwards 0.8s;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 0;
+            width: 0;
+            height: 6px;
+            background: var(--primary);
+            opacity: 0.3;
+            z-index: -1;
+            animation: drawLine 1s forwards 1.8s;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            opacity: 0;
+            animation: fadeIn 1s forwards 1.2s;
+        }
+
+        .cta-main {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 20px 48px;
+            font-size: 23.2px;
+            line-height: 28.72px;
+            font-family: Arial, sans-serif;
+            font-style: normal;
+            font-weight: 700;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 0 40px rgba(178, 52, 42, 0.4);
+            transition: var(--transition);
+            position: relative;
+            opacity: 0;
+            animation: bounceIn 1s forwards 1.5s, pulseGlow 2s infinite;
+            cursor: pointer;
+        }
+
+        .cta-main:hover {
+            background: var(--accent);
+            transform: scale(1.08);
+            box-shadow: 0 0 60px rgba(178, 52, 42, 0.6);
+        }
+
+        .cta-subtext {
+            display: block;
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: var(--text-sec);
+            opacity: 0;
+            animation: fadeIn 1s forwards 2s;
+        }
+
+        .cta-subtext span { color: var(--primary); margin-right: 5px; }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            animation: bounce 2s infinite;
+            color: var(--primary);
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            padding: 100px 5%;
+            background: var(--bg-sec);
+            text-align: center;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto 60px;
+        }
+
+        .benefit-card {
+            background: white;
+            border: 1px solid #E8E8E8;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: left;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(30px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .benefit-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .benefit-card .icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .btn-whatsapp-sec {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 16px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-whatsapp-sec:hover {
+            background: var(--accent);
+            transform: scale(1.05);
+        }
+
+        /* Social Proof / Numbers */
+        .numbers {
+            padding: 80px 5%;
+            background: var(--bg-main);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            text-align: center;
+        }
+
+        .number-item {
+            flex: 1;
+            min-width: 200px;
+            padding: 20px;
+            position: relative;
+        }
+
+        .number-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: -20px;
+            top: 20%;
+            height: 60%;
+            width: 1px;
+            background: rgba(178, 52, 42, 0.2);
+        }
+
+        .number-val {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .number-label {
+            font-weight: 300;
+            color: var(--text-sec);
+            font-size: 1rem;
+        }
+
+        .social-footer {
+            width: 100%;
+            margin-top: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-style: italic;
+            font-weight: 300;
+        }
+
+        .badge {
+            background: rgba(178, 52, 42, 0.1);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            padding: 100px 5%;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .final-cta p {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 40px;
+            font-size: 1.2rem;
+        }
+
+        .btn-final {
+            display: inline-block;
+            background: white;
+            color: var(--secondary);
+            padding: 24px 56px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            transition: var(--transition);
+            animation: pulseGlowWhite 2s infinite;
+        }
+
+        .btn-final:hover {
+            transform: scale(1.08);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+        }
+
+        .final-checks {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 0.9rem;
+            color: white;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 5%;
+            background: #1A1A1A;
+            text-align: center;
+            color: #999;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        footer p { color: #999; margin-bottom: 5px; }
+
+        /* Floating WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 64px;
+            height: 64px;
+            background: #21C063;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 24px rgba(33, 192, 99, 0.4);
+            z-index: 9999;
+            transition: var(--transition);
+            animation: bounceFloat 3s infinite;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.15);
+            box-shadow: 0 8px 32px rgba(33, 192, 99, 0.6);
+        }
+
+        .whatsapp-float svg {
+            width: 32px;
+            height: 32px;
+            fill: white;
+        }
+
+        .whatsapp-tooltip {
+            position: absolute;
+            right: 80px;
+            background: white;
+            color: #333;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateX(10px);
+            transition: var(--transition);
+            pointer-events: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .whatsapp-float:hover .whatsapp-tooltip {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes typingFade {
+            from { opacity: 0; letter-spacing: 20px; }
+            to { opacity: 1; letter-spacing: 8px; }
+        }
+
+        @keyframes drawLine {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(217, 74, 63, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(217, 74, 63, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(217, 74, 63, 0); }
+        }
+
+        @keyframes pulseGlowWhite {
+            0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 255, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        @keyframes bounceFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero { padding-top: 120px; padding-bottom: 100px; justify-content: flex-start; height: auto; min-height: 100vh; }
+            .hero h1 { font-size: 2.5rem; }
+            .cta-subtext { margin-bottom: 30px; }
+            .numbers { flex-direction: column; gap: 20px; }
+            .number-item::after { display: none; }
+            .final-checks { flex-direction: column; gap: 10px; }
+            .whatsapp-float { width: 72px; height: 72px; bottom: 20px; right: 20px; }
+            .btn-header { display: none; }
+            .number-val { font-size: 2.5rem; }
+            .section-header h2 { font-size: 2rem; }
+            .benefit-card { padding: 30px; }
+        }
+
+        @media (min-width: 1024px) {
+            .benefits-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* Reveal on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loader -->
+    <div id="loader">
+        <div style="width: 40px; height: 40px; border: 4px solid white; border-top-color: transparent; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+    </div>
+    <style>@keyframes spin { to { transform: rotate(360deg); } }</style>
+
+    <!-- Header -->
+    <header id="header">
+        <a href="#" class="logo">
+            <img src="https://www.ademicon.com.br/api/media/file/ademicon.svg?2026-01-08T16%3A57%3A33.024Z&dpl=dpl_FTXxX1TfbEawaYREADN5QwyuVVkb" alt="Ademicon" referrerPolicy="no-referrer">
+        </a>
+        <a href="https://wa.me/554188119894?text=Olá!%20Tenho%20interesse%20em%20consórcio%20Ademicon." target="_blank" class="btn-header">Falar com Consultor</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-particles" id="particles"></div>
+        <div class="hero-content">
+            <span class="hero-tag">CONSÓRCIO ADEMICON</span>
+            <h1>Você está a <span>um passo</span> de realizar seu <span>sonho</span></h1>
+            <p>Imóvel, automóvel ou serviço. Planeje, conquiste e realize com a maior administradora independente de consórcios do Brasil.</p>
+            <a href="https://wa.me/554188119894?text=Olá!%20Tenho%20interesse%20em%20consórcio%20Ademicon." target="_blank" class="cta-main">
+                💬 Falar com um Consultor
+            </a>
+            <span class="cta-subtext"><span>✓</span> Atendimento rápido e sem compromisso</span>
+        </div>
+        <div class="scroll-indicator">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 13 5 5 5-5M7 6l5 5 5-5"/></svg>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits" id="beneficios">
+        <div class="section-header reveal">
+            <h2>Por que escolher a Ademicon?</h2>
+            <p>Mais de 30 anos transformando planos em conquistas</p>
+        </div>
+        <div class="benefits-grid">
+            <div class="benefit-card reveal">
+                <span class="icon">🏠</span>
+                <h3>Imóveis</h3>
+                <p>Casa própria, apartamento, terreno ou imóvel comercial com parcelas que cabem no seu bolso.</p>
+            </div>
+            <div class="benefit-card reveal">
+                <span class="icon">🚗</span>
+                <h3>Automóveis</h3>
+                <p>Carro novo ou seminovo. Planeje a compra do seu veículo sem juros abusivos.</p>
+            </div>
+            <div class="benefit-card reveal">
+                <span class="icon">💼</span>
+                <h3>Serviços</h3>
+                <p>Cirurgias, festas, viagens, reformas. Realize projetos pessoais com planejamento.</p>
+            </div>
+            <div class="benefit-card reveal">
+                <span class="icon">⭐</span>
+                <h3>Sem Juros</h3>
+                <p>No consórcio você não paga juros, apenas taxa de administração. Economia real para seu patrimônio.</p>
+            </div>
+        </div>
+        <a href="https://wa.me/554188119894?text=Olá!%20Quero%20saber%20mais%20sobre%20os%20benefícios%20do%20consórcio." target="_blank" class="btn-whatsapp-sec reveal">
+            📲 Quero saber mais — Chamar no WhatsApp
+        </a>
+    </section>
+
+    <!-- Numbers Section -->
+    <section class="numbers">
+        <div class="number-item reveal">
+            <span class="number-val" data-target="90">+R$ 0 bi</span>
+            <span class="number-label">em créditos comercializados</span>
+        </div>
+        <div class="number-item reveal">
+            <span class="number-val" data-target="600">+0 mil</span>
+            <span class="number-label">clientes ativos</span>
+        </div>
+        <div class="number-item reveal">
+            <span class="number-val" data-target="30">0+</span>
+            <span class="number-label">anos de mercado</span>
+        </div>
+        <div class="social-footer reveal">
+            <span class="badge">Líder de Mercado</span>
+            <p>A maior administradora independente de consórcios do Brasil.</p>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="final-cta">
+        <div class="reveal">
+            <h2>Pronto para dar o próximo passo?</h2>
+            <p>Fale agora com um consultor especializado e descubra o melhor plano para você.</p>
+            <a href="https://wa.me/554188119894?text=Olá!%20Estou%20pronto%20para%20dar%20o%20próximo%20passo%20com%20meu%20consórcio." target="_blank" class="btn-final">
+                💬 Falar com Consultor Agora
+            </a>
+            <div class="final-checks">
+                <span>✓ Sem compromisso</span>
+                <span>✓ Resposta imediata</span>
+                <span>✓ 100% digital</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Ademicon — Todos os direitos reservados.</p>
+        <p>Ademicon Administradora de Consórcios S.A. — CNPJ: XX.XXX.XXX/XXXX-XX</p>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/554188119894?text=Olá!%20Estou%20navegando%20no%20site%20e%20gostaria%20de%20tirar%20uma%20dúvida." target="_blank" class="whatsapp-float">
+        <span class="whatsapp-tooltip">Fale conosco</span>
+        <svg viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+    </a>
+
+    <script>
+        // Loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1000);
+        });
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Particles Generation
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = 8;
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            const isDiamond = Math.random() > 0.5;
+            particle.className = `particle ${isDiamond ? 'diamond' : ''}`;
+            
+            const size = Math.random() * 40 + 20;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            
+            particle.style.top = `${Math.random() * 100}%`;
+            particle.style.left = `${Math.random() * 100}%`;
+            
+            particle.style.animationDuration = `${Math.random() * 4 + 4}s`;
+            particle.style.animationDelay = `${Math.random() * 2}s`;
+            
+            particlesContainer.appendChild(particle);
+        }
+
+        // Reveal on Scroll
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('active');
+                    }, index * 100); // Stagger
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Counter Animation
+        const counterElements = document.querySelectorAll('.number-val');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.getAttribute('data-target'));
+                    animateCounter(entry.target, target);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counterElements.forEach(el => counterObserver.observe(el));
+
+        function animateCounter(el, target) {
+            let current = 0;
+            const duration = 2000;
+            const stepTime = Math.abs(Math.floor(duration / target));
+            const timer = setInterval(() => {
+                current += 1;
+                if (el.getAttribute('data-target') === '90') {
+                    el.textContent = `+R$ ${current} bi`;
+                } else if (el.getAttribute('data-target') === '600') {
+                    el.textContent = `+${current} mil`;
+                } else {
+                    el.textContent = `${current}+`;
+                }
+                
+                if (current >= target) clearInterval(timer);
+            }, stepTime);
+        }
+
+        // Parallax Hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const particles = document.getElementById('particles');
+            particles.style.transform = `translateY(${scrolled * 0.3}px)`;
+        });
+
+        // Smooth Scroll for indicator
+        document.querySelector('.scroll-indicator').addEventListener('click', () => {
+            document.getElementById('beneficios').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
